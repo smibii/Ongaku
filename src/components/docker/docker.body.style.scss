@@ -1,0 +1,111 @@
+@use "../../colors.scss";
+
+docker-container docker docker-body {
+    position: absolute;
+    display: flex;
+
+    width: 100%;
+    height: 100%;
+    
+    flex-direction: column;
+
+    opacity: 0;
+    
+    transition: opacity 100ms ease-out;
+    
+    z-index: 1002;
+
+    content {
+        display: flex;
+
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        height: calc(100% - 23px);
+
+        padding: 10px 15px;
+
+        info {
+            display: flex;
+
+            width: 60%;
+
+            gap: 10px;
+
+            img {
+                width: 40px;
+                height: 40px;
+                aspect-ratio: 1 / 1;
+
+                border: none;
+                border-radius: 5px;
+            }
+
+            text {
+                display: flex;
+                
+                max-width: 80%;
+
+                justify-content: center;
+
+                flex-direction: column;
+
+                color: colors.$text-color;
+
+                song-title {
+                    overflow: hidden;
+                    width: 100%;
+
+                    white-space: nowrap;
+
+                    font-size: 14px;
+                    font-weight: 800;
+                    line-height: 14px;
+                }
+
+                artist-name {
+                    overflow: hidden;
+
+                    font-size: 12px;
+                    font-weight: 600;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+
+                    opacity: 0.5;
+                }
+            }
+        }
+
+        actions {
+            display: flex;
+
+            gap: 5px;
+
+            button {
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+
+                width: 40px;
+                height: 40px;
+
+                cursor: pointer;
+
+                border: none;
+
+                color: colors.$text-color;
+                background-color: transparent;
+
+                padding: 10px;
+
+                font-size: 17px;
+            }
+        }
+    }
+}
+
+docker-container docker.active docker-body {
+    opacity: 1;
+}

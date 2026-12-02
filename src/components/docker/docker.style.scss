@@ -1,0 +1,79 @@
+@use "../../colors.scss";
+@use "../../functions.scss";
+
+docker-container docker {
+    position: relative;
+
+    width: 30%;
+    height: 0;
+
+    background-color: functions.alpha-mix(white, 6%);
+    box-shadow: 0 3px 5px functions.alpha-mix(black, 30%);
+    
+    border: none;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    
+    overflow: hidden;
+
+    pointer-events: all;
+
+    &.active {
+        animation: docker-pop 200ms ease-out forwards;
+    }
+    
+    animation: docker-pop-rev 200ms ease-out forwards;
+
+    // transition: width 300ms ease-out, height 200ms ease-out, border-radius 200ms ease-out;
+
+    halo img {
+        position: absolute;
+        display: flex;
+
+        width: 100%;
+        aspect-ratio: 1 / 1;
+
+        transform: translateY(-50%) translateX(-30%);
+        opacity: 50%;
+
+        z-index: 1001;
+
+        filter: blur(50px);
+        mix-blend-mode: screen;
+    }
+}
+
+body.light-mode docker-container docker {
+    background-color: functions.alpha-mix(black, 10%);
+}
+
+@keyframes docker-pop {
+    50% {
+        height: 70%;
+        width: 40%;
+        border-radius: 30px;
+    }
+    100% {
+        height: 95%;
+        width: 95%;
+        border-radius: 10px;
+    }
+}
+
+@keyframes docker-pop-rev {
+    0% {
+        height: 95%;
+        width: 95%;
+        border-radius: 10px;
+    }
+    50% {
+        height: 70%;
+        width: 40%;
+        border-radius: 30px;
+    }
+    100% {
+        height: 0;
+        width: 30%;
+        border-radius: 30px;
+    }
+}
